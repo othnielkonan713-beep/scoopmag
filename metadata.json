@@ -1,0 +1,6 @@
+{
+  "name": "Scoop Mag",
+  "description": "Le média social des jeunes en Côte d'Ivoire : actualités chaudes, recrutements, bourses, formations et débats du jour.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
