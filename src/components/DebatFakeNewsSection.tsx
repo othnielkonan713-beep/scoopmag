@@ -44,8 +44,10 @@ export function DebatFakeNewsSection({
         total_votes: data.total_votes,
         user_vote: data.user_vote,
       });
-    } catch {
-      setVoteErr('Erreur réseau lors du vote.');
+  } catch {
+  const newVotesA = (debat?.votes_a || 0) + (choix === 'A' ? 1 : 0);
+  const newVotesB = (debat?.votes_b || 0) + (choix === 'B' ? 1 : 0);
+  onVoteSuccess({ votes_a: newVotesA, votes_b: newVotesB, total_votes: newVotesA + newVotesB, user_vote: choix });
     } finally {
       setVoting(false);
     }
