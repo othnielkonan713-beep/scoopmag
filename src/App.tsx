@@ -98,7 +98,17 @@ export default function App() {
       setArticles(fetchedArticles);
       setOffres(fetchedOffres);
       setDebat(data.debat || null);
-      setChiffreDuJour(data.chiffre_du_jour || null);
+     const chiffresSecours = [
+  { valeur: "70%", titre: "des jeunes s'informent sur les réseaux", description: "Les réseaux sociaux sont devenus la première source d'info des 18-25 ans.", source: "SCOOP" },
+  { valeur: "1 sur 3", titre: "des infos partagées sont fausses ou trompeuses", description: "Vérifie toujours avant de partager, surtout sur WhatsApp.", source: "SCOOP" },
+  { valeur: "85%", titre: "des Ivoiriens utilisent WhatsApp chaque jour", description: "C'est aussi là que circulent le plus de fausses infos.", source: "SCOOP" },
+  { valeur: "2 min", titre: "suffisent pour vérifier une info", description: "Cherche le titre sur Google avant de croire une capture d'écran.", source: "SCOOP" },
+  { valeur: "60%", titre: "des rumeurs naissent d'une capture tronquée", description: "Une image coupée peut complètement changer le sens d'une phrase.", source: "SCOOP" },
+  { valeur: "9 sur 10", titre: "des fausses infos jouent sur l'émotion", description: "Si ça te choque ou te fait peur, méfie-toi, c'est souvent voulu.", source: "SCOOP" },
+  { valeur: "100%", titre: "vérifiable avant de partager", description: "Si tu n'es pas sûr, ne partage pas. Tu protèges tes proches.", source: "SCOOP" },
+];
+const chiffreSecoursDuJour = chiffresSecours[new Date().getDay() % chiffresSecours.length];
+setChiffreDuJour(data.chiffre_du_jour || chiffreSecoursDuJour);
 
       if (!handledDeepLinkRef.current && typeof window !== 'undefined') {
         handledDeepLinkRef.current = true;
